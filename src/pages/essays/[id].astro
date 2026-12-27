@@ -1,0 +1,39 @@
+---
+import 'katex/dist/katex.min.css';
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Kolam from '../../components/Kolam.astro';
+import Todo from '../../components/Todo.astro';
+import { publishedEssays, day, minutes } from '../../lib/essays.mjs';
+
+export async function getStaticPaths() {
+  return (await publishedEssays()).map((essay) => ({ params: { id: essay.id }, props: { essay } }));
+}
+const { essay } = Astro.props;
+const { Content } = await render(essay);
+---
+<Base title={essay.data.title} description={essay.data.summary} image={`/og/${essay.id}.png`}>
+  <div class="progress" aria-hidden="true"></div>
+  <article>
+    <header class="head">
+      <Kolam seed={essay.data.title} size={150} line={2} />
+      <div>
+        <h1>{essay.data.title}</h1>
+        <p class="meta">{day(essay.data.date)} · {minutes(essay.body)} min</p>
+        {essay.data.sample && <p class="meta"><Todo>Sample essay. Delete this file before publishing</Todo></p>}
+      </div>
+    </header>
+    <div class="prose"><Content /></div>
+    <p class="end" aria-hidden="true">॥</p>
+    <p class="muted">Reply by <a href="/work/#write">writing to me</a>, or read <a href="/essays/">more essays</a>.</p>
+  </article>
+  <script>
+    const bar = document.querySelector<HTMLElement>('.progress')!;
+    const update = () => {
+      const room = document.documentElement.scrollHeight - innerHeight;
+      bar.style.transform = `scaleX(${room > 0 ? Math.min(1, scrollY / room) : 0})`;
+    };
+    addEventListener('scroll', update, { passive: true });
+    update();
+  </script>
+</Base>

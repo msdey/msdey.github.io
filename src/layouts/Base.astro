@@ -1,0 +1,65 @@
+---
+import '@fontsource/tiro-bangla/400.css';
+import '@fontsource/tiro-bangla/400-italic.css';
+import '@fontsource/tiro-devanagari-sanskrit/400.css';
+import '../styles/global.css';
+import { SITE } from '../site.mjs';
+
+const { title, description = SITE.description, image = '/og/home.png' } = Astro.props;
+const fullTitle = title ? `${title} · ${SITE.name}` : SITE.name;
+const path = Astro.url.pathname;
+const nav = [['/essays/', 'Essays'], ['/work/', 'Work with me'], ['/about/', 'About'], ['/colophon/', 'Colophon']];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={new URL(path, SITE.url)} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate" type="application/rss+xml" title={SITE.name} href="/rss.xml" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={new URL(path, SITE.url)} />
+    <meta property="og:image" content={new URL(image, SITE.url)} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline>
+      try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch {}
+    </script>
+    {SITE.goatcounter && <script is:inline async data-goatcounter={`https://${SITE.goatcounter}.goatcounter.com/count`} src="//gc.zgo.at/count.js" />}
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="nav">
+      <a class="brand" href="/">{SITE.name}</a>
+      <nav aria-label="Main">
+        {nav.map(([href, label]) => <a href={href} aria-current={path.startsWith(href) ? 'page' : undefined}>{label}</a>)}
+      </nav>
+      <button id="theme" type="button">Dark</button>
+    </header>
+    <main id="main"><slot /></main>
+    <footer>
+      <span class="stitch" aria-hidden="true"></span>
+      <p>
+        <a href={SITE.github}>GitHub</a> <a href={SITE.linkedin}>LinkedIn</a>
+        <a href={SITE.scholar}>Scholar</a> <a href="/rss.xml">RSS</a>
+      </p>
+    </footer>
+    <script>
+      const button = document.getElementById('theme')!;
+      const system = matchMedia('(prefers-color-scheme: dark)');
+      const current = () => document.documentElement.dataset.theme ?? (system.matches ? 'dark' : 'light');
+      const label = () => { button.textContent = current() === 'dark' ? 'Light' : 'Dark'; button.setAttribute('aria-label', `Switch to ${button.textContent.toLowerCase()} mode`); };
+      button.addEventListener('click', () => {
+        const next = current() === 'dark' ? 'light' : 'dark';
+        document.documentElement.dataset.theme = next;
+        try { localStorage.setItem('theme', next); } catch {}
+        label();
+      });
+      system.addEventListener('change', label);
+      label();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,55 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Kolam from '../components/Kolam.astro';
+import Todo from '../components/Todo.astro';
+import morph from '../assets/publications/open_close_net.png';
+import unet from '../assets/publications/dual_block_fig.png';
+
+const publications = [
+  { title: 'Image Restoration by Learning Morphological Opening-Closing Network', image: morph,
+    alt: 'Diagram of the Opening-Closing network',
+    text: 'A network built only from the basic morphological operations, opening and closing, for removing rain and haze from photographs with a fraction of the usual parameters.',
+    paper: 'https://www.degruyter.com/document/doi/10.1515/mathm-2020-0103/html', code: 'https://github.com/msdey/Mophological-Opening-Closing-Net' },
+  { title: 'Dual Path Morph-UNet for Road and Building Segmentation from Satellite Images', image: unet,
+    alt: 'Diagram of the dual path block',
+    text: 'Learnable two-dimensional morphological operations replace convolutions, with parallel dense and residual paths, in a model of 0.4 million parameters.',
+    paper: 'https://ieeexplore.ieee.org/abstract/document/9526886', code: 'https://github.com/msdey/Dual-Path-Morph-UNet' },
+];
+const experience = [
+  ['SigTuple, Bangalore', 'Data Scientist II', 'From April 2022', 'Medical image analysis: model training and on-device inference for a point-of-care system.'],
+  ['Rakuten Mobile, Japan', 'Software Engineer', 'November 2020 to May 2022', 'iOS development on the Rakuten Link app.'],
+  ['Indian Statistical Institute, Kolkata', 'Machine Learning Research Intern', 'May to August 2019', 'Morphological networks for image processing tasks.'],
+  ['SustLabs, Mumbai', 'Data Science Intern', 'December 2018 to January 2019', 'Appliance signatures from smart meter data.'],
+];
+---
+<Base title="About">
+  <header class="head">
+    <Kolam seed="about" shape="octagon" size={170} line={2} />
+    <div>
+      <h1>About</h1>
+      <p><Todo>Two or three lines on what you do now, in your own voice</Todo></p>
+    </div>
+  </header>
+  <p>I studied physics at Presidency University, Kolkata, and geo-informatics at IIT Bombay. My work has centred on computer vision and deep learning.</p>
+
+  <h2>Publications</h2>
+  {publications.map((p) => (
+    <section class="publication">
+      <Image src={p.image} alt={p.alt} width={512} />
+      <div><h3>{p.title}</h3><p class="muted">{p.text}</p><p><a href={p.paper}>Paper</a> &nbsp; <a href={p.code}>Code</a></p></div>
+    </section>
+  ))}
+
+  <h2>Experience</h2>
+  <p><Todo>Carried over from your old site. Check the dates and add anything newer</Todo></p>
+  <ul class="list">
+    {experience.map(([place, role, when, what]) => (
+      <li class="row"><div><h3>{role}, {place}</h3><p class="meta">{when}</p><p class="muted">{what}</p></div></li>
+    ))}
+  </ul>
+
+  <h2>Education</h2>
+  <p>M.Tech. in Geo-Informatics, IIT Bombay, 2020.<br />M.Sc. in Physics, Presidency University, 2017.</p>
+  <p><a href="/resources/msdey_resume.pdf">Résumé (PDF)</a></p>
+</Base>

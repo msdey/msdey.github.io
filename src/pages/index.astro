@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import Kolam from '../components/Kolam.astro';
+import EssayList from '../components/EssayList.astro';
+import Todo from '../components/Todo.astro';
+import { publishedEssays } from '../lib/essays.mjs';
+const essays = await publishedEssays();
+const seed = essays[0]?.data.title ?? 'first light';
+---
+<Base>
+  <section class="hero">
+    <div>
+      <h1><Todo>One sentence: what you do, and who you help</Todo></h1>
+      <p class="muted"><Todo>One or two lines about your essays and the work you want</Todo></p>
+    </div>
+    <figure>
+      <Kolam seed={seed} shape="square" size={280} />
+      <figcaption class="meta">One unbroken line{essays[0] && ', drawn from the latest essay’s title'}</figcaption>
+    </figure>
+  </section>
+  <h2>Essays</h2>
+  <EssayList essays={essays.slice(0, 6)} />
+</Base>

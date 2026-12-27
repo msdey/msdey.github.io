@@ -1,0 +1,18 @@
+---
+import Kolam from './Kolam.astro';
+import { day, minutes } from '../lib/essays.mjs';
+const { essays } = Astro.props;
+---
+{essays.length === 0 ? <p class="muted">The first essay is on its way.</p> : (
+  <ul class="list">
+    {essays.map((e) => (
+      <li class="row">
+        <Kolam seed={e.data.title} shape="small" size={60} line={1.8} />
+        <div>
+          <a class="title" href={`/essays/${e.id}/`}>{e.data.title}</a>
+          <p class="meta">{e.data.sample && 'Sample essay · '}{day(e.data.date)} · {minutes(e.body)} min</p>
+        </div>
+      </li>
+    ))}
+  </ul>
+)}

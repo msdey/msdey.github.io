@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+import Kolam from '../components/Kolam.astro';
+---
+<Base title="Colophon">
+  <h1>Colophon</h1>
+  <p>The drawings are kolam, after the South Indian practice of drawing lines around a grid of dots at the threshold of a home. Each one here is generated from a title, is a single unbroken line, and is its own mirror image.</p>
+  <p>The type is Tiro Bangla and Tiro Devanagari Sanskrit, by Tiro Typeworks, under the SIL Open Font License.</p>
+  <p>The site is built with Astro and served by GitHub Pages. Its code was written with help from Claude, an AI model.</p>
+  <Kolam seed="colophon" shape="border" size={620} line={2} />
+</Base>

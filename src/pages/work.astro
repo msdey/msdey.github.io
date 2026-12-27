@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import Kolam from '../components/Kolam.astro';
+import Todo from '../components/Todo.astro';
+import { SITE } from '../site.mjs';
+const offers = ['First offer', 'Second offer', 'Third offer'];
+---
+<Base title="Work with me" description="Contract and freelance work.">
+  <h1><Todo>The problem you solve, said the way a client would say it</Todo></h1>
+  {offers.map((offer) => (
+    <section class="offer">
+      <Kolam seed={offer} shape="small" size={72} line={1.8} />
+      <div><h3><Todo>{offer}</Todo></h3><p class="muted"><Todo>What the client gets at the end</Todo></p></div>
+      <p><Todo>How long, and from what price</Todo></p>
+    </section>
+  ))}
+  <h2 id="write">Write to me</h2>
+  <p class="muted">Three lines about your problem are enough.</p>
+  <form method="POST" action={SITE.formspree}>
+    <input type="hidden" name="_subject" value="Contact request from your personal website" />
+    <label>Your email<input type="email" name="_replyto" autocomplete="email" required /></label>
+    <label>Your message<textarea name="message" rows="5" required></textarea></label>
+    <button class="button" type="submit">Send</button>
+  </form>
+</Base>
