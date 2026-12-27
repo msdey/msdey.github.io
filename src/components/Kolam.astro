@@ -4,6 +4,25 @@ const { seed, shape = 'square', size = 240, line = 2.2 } = Astro.props;
 const k = kolam(seed, SHAPES[shape]);
 ---
 <svg class="kolam" viewBox={k.viewBox} width={size} height={Math.round((size * k.height) / k.width)} aria-hidden="true">
-  <path class="kolam-line" pathLength="1" d={k.d} stroke-width={line} />
+  <path class="kolam-line" d={k.d} stroke-width={line} />
   <path class="kolam-dots" d={k.dots} />
 </svg>
+
+<script>
+  // The page's own kolam draws itself once, when the reader can see it: on a phone it starts
+  // below the first screen. The real length is measured because not every browser applies
+  // pathLength to dashes. Without JavaScript, or with reduced motion, the line is simply there.
+  const line = document.querySelector<SVGPathElement>('.head .kolam-line, .hero .kolam-line');
+  if (line && matchMedia('(prefers-reduced-motion: no-preference)').matches && 'IntersectionObserver' in window) {
+    const length = Math.ceil(line.getTotalLength()) + 2;
+    line.style.strokeDasharray = `${length} ${length + 10}`;
+    line.style.strokeDashoffset = `${length}`;
+    const seen = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      seen.disconnect();
+      line.style.transition = 'stroke-dashoffset 2.4s cubic-bezier(0.45, 0, 0.25, 1)';
+      line.style.strokeDashoffset = '0';
+    }, { threshold: 0.6 });
+    seen.observe(line.ownerSVGElement!);
+  }
+</script>

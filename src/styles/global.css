@@ -21,6 +21,7 @@
 
 * { box-sizing: border-box; }
 body { margin: 0 auto; max-width: 75rem; padding: 2.5rem clamp(1.25rem, 6vw, 5rem); background: var(--bg); color: var(--fg); font: 1.1875rem/1.65 var(--serif); }
+p, li { text-wrap: pretty; }
 h1, h2, h3 { font-weight: 400; line-height: 1.3; text-wrap: balance; }
 h1 { font-size: clamp(1.9rem, 4.5vw, 2.75rem); margin: 0 0 1rem; }
 h2 { font-size: 1.6rem; margin: 2.5rem 0 0.75rem; }
@@ -48,7 +49,12 @@ a:hover { text-decoration-style: solid; }
 
 .hero { display: flex; flex-wrap: wrap; align-items: center; gap: 3rem 4rem; margin-bottom: 3.5rem; }
 .hero > div { flex: 1 1 26rem; }
-.hero figure { margin: 0 auto; text-align: center; max-width: 100%; }
+.hero > .drawing { flex: none; }
+.hero .drawing .kolam { display: block; }
+@media (max-width: 40rem) {
+  .hero { gap: 1.5rem; }
+  .hero .drawing .kolam { width: 170px; height: auto; }
+}
 .list { list-style: none; margin: 0; padding: 0; }
 .row { display: flex; gap: 1.5rem; align-items: center; padding: 1.25rem 0; border-top: 1.5px dashed var(--rule); }
 .row .title { font-size: 1.45rem; line-height: 1.3; }
@@ -59,15 +65,17 @@ footer { margin-top: 5rem; font-size: 1rem; }
 footer p { display: flex; flex-wrap: wrap; gap: 1.5rem; }
 
 .prose { position: relative; }
-.prose > * { max-width: 38rem; }
+/* An essay is a centred column, with its pictures and table reaching a little wider on each side. */
+.essay > header, .essay > p, .prose > * { max-width: 44rem; margin-inline: auto; }
+.prose > figure, .prose > details { max-width: 58rem; }
 .prose pre { padding: 1rem; overflow-x: auto; border-block: 1px solid var(--accent); font-size: 0.9rem; }
 :root[data-theme='dark'] .astro-code, :root[data-theme='dark'] .astro-code span { color: var(--shiki-dark) !important; background-color: var(--shiki-dark-bg) !important; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme='light']) .astro-code, :root:not([data-theme='light']) .astro-code span { color: var(--shiki-dark) !important; background-color: var(--shiki-dark-bg) !important; } }
 .prose .katex-display { overflow-x: auto; overflow-y: hidden; }
 .noteref { color: var(--accent); }
 .sidenote { display: block; margin: 0.5rem 0 0.75rem 1.25rem; font-size: 0.95rem; line-height: 1.5; color: var(--muted); }
-@media (min-width: 68rem) {
-  .sidenote { float: right; clear: right; width: 17rem; margin: 0 -21rem 1rem 0; }
+@media (min-width: 75rem) {
+  .sidenote { float: right; clear: right; width: 9rem; margin: 0 -10rem 1rem 0; }
 }
 .end { text-align: center; color: var(--accent); font-size: 1.75rem; }
 
@@ -108,11 +116,10 @@ input, textarea { display: block; width: 100%; font: inherit; font-size: 1.15rem
 @keyframes step-three { 0%, 40% { opacity: 0.15; } 52%, 92% { opacity: 1; } 100% { opacity: 0.15; } }
 .publication div { flex: 1 1 22rem; }
 .entry { padding: 1.5rem 0; border-top: 1.5px dashed var(--rule); }
-.entry > * { max-width: 46rem; }
+.entry > * { max-width: 54rem; }
 .entry ul { margin: 0.5rem 0 0; padding-left: 1.1rem; }
 .entry li::marker { color: var(--accent); }
 .todo { color: var(--accent); }
-.end { max-width: 38rem; }
 @media (max-width: 40rem) {
   body { padding-top: 1.25rem; }
   .nav { gap: 0.25rem 1.25rem; margin-bottom: 2rem; font-size: 1rem; }
@@ -140,7 +147,7 @@ input, textarea { display: block; width: 100%; font: inherit; font-size: 1.15rem
 .progress span { position: absolute; top: 2px; left: calc(var(--read) * 100% - 5px); width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
 
 /* Jobs: who and when on one side, what on the other. */
-.job { display: grid; grid-template-columns: minmax(0, 14rem) minmax(0, 36rem); gap: 0.5rem 3rem; padding: 2rem 0; }
+.job { display: grid; grid-template-columns: minmax(0, 14rem) minmax(0, 1fr); gap: 0.5rem 3rem; padding: 2rem 0; }
 .job h3 { font-size: 1.45rem; }
 .job .role { margin: 0; font-style: italic; font-size: 1.2rem; }
 .job li + li { margin-top: 0.35rem; }
@@ -150,10 +157,7 @@ h2 + .entry, h2 + .publication, h2 + .list > .row:first-child { border-top: 0; p
 
 /* Motion: the page's kolam draws itself once, and pages change with a short fade. */
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.25s; }
-@media (prefers-reduced-motion: no-preference) {
-  .head .kolam-line, .hero .kolam-line { stroke-dasharray: 1; animation: draw 2.4s cubic-bezier(0.45, 0, 0.25, 1) backwards; }
-}
-@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@media print { .kolam-line { stroke-dasharray: none !important; } }
 
 /* From the design review. */
 h2 { color: var(--accent); }
@@ -180,7 +184,7 @@ h1 + .list > .row:first-child { border-top: 0; }
 }
 .prose summary { cursor: pointer; min-height: 44px; }
 .prose details { overflow-x: auto; }
-.prose table { border-collapse: collapse; font-size: 0.95rem; }
+.prose table { border-collapse: collapse; width: 100%; font-size: 0.95rem; }
 .prose th, .prose td { text-align: left; vertical-align: top; font-weight: 400; padding: 0.4rem 0.75rem 0.4rem 0; border-bottom: 1.5px dashed var(--rule); }
 .prose code { font-size: 0.85em; overflow-wrap: anywhere; }
 form .trap { position: absolute; left: -999rem; width: 1px; }

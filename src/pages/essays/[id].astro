@@ -14,7 +14,7 @@ const { Content } = await render(essay);
 ---
 <Base title={essay.data.title} description={essay.data.summary} image={`/og/${essay.id}.png`}>
   <div class="progress" aria-hidden="true"><span></span></div>
-  <article>
+  <article class="essay">
     <header class="head">
       <Kolam seed={essay.data.title} size={150} line={2} />
       <div>
