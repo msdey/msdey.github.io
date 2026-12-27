@@ -1,0 +1,9 @@
+---
+import { kolam, SHAPES } from '../lib/kolam.mjs';
+const { seed, shape = 'square', size = 240, line = 2.2 } = Astro.props;
+const k = kolam(seed, SHAPES[shape]);
+---
+<svg class="kolam" viewBox={k.viewBox} width={size} height={Math.round((size * k.height) / k.width)} aria-hidden="true">
+  <path class="kolam-line" pathLength="1" d={k.d} stroke-width={line} />
+  <path class="kolam-dots" d={k.dots} />
+</svg>

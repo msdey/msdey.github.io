@@ -1,0 +1,189 @@
+:root {
+  color-scheme: light;
+  --bg: #f6f6f3; --fg: #1f1b18; --muted: #5c554f; --rule: rgb(31 27 24 / 0.18);
+  --line: #2b3a67; --accent: #9c4a2f; --red: #9c4a2f;
+  --serif: 'Tiro Bangla', 'Tiro Devanagari Sanskrit', Georgia, serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+    --bg: #2b1f1c; --fg: #f1eee8; --muted: #c4b5a9; --rule: rgb(241 238 232 / 0.18);
+    --line: #f1eee8; --accent: #d9a520; --red: #c4694a;
+  }
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #2b1f1c; --fg: #f1eee8; --muted: #c4b5a9; --rule: rgb(241 238 232 / 0.18);
+  --line: #f1eee8; --accent: #d9a520; --red: #c4694a;
+}
+@view-transition { navigation: auto; }
+@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
+
+* { box-sizing: border-box; }
+body { margin: 0 auto; max-width: 75rem; padding: 2.5rem clamp(1.25rem, 6vw, 5rem); background: var(--bg); color: var(--fg); font: 1.1875rem/1.65 var(--serif); }
+h1, h2, h3 { font-weight: 400; line-height: 1.3; text-wrap: balance; }
+h1 { font-size: clamp(1.9rem, 4.5vw, 2.75rem); margin: 0 0 1rem; }
+h2 { font-size: 1.6rem; margin: 2.5rem 0 0.75rem; }
+h3 { font-size: 1.3rem; margin: 0 0 0.25rem; }
+img, svg { max-width: 100%; height: auto; }
+a { color: inherit; text-decoration: underline dashed var(--accent) 2px; text-underline-offset: 0.4em; }
+a:hover { text-decoration-style: solid; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.skip { position: absolute; left: -999rem; }
+.skip:focus { left: 1rem; top: 1rem; background: var(--bg); padding: 0.5rem 1rem; }
+.muted, .meta { color: var(--muted); }
+.meta { font-size: 0.95rem; margin: 0.25rem 0 0; }
+
+.nav { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 2rem; margin-bottom: 4rem; }
+.nav .brand { margin-right: auto; }
+.nav nav { display: flex; flex-wrap: wrap; gap: 0.75rem 1.75rem; }
+.nav a { text-decoration: none; padding: 0.4rem 0; }
+.nav a:hover { text-decoration: underline dashed var(--accent); }
+.nav a[aria-current]::after { content: ' ●'; color: var(--accent); font-size: 0.6em; vertical-align: middle; }
+.nav button { font: inherit; font-size: 0.95rem; background: none; color: var(--muted); border: 1px solid var(--rule); padding: 0.4rem 0.9rem; min-height: 44px; cursor: pointer; }
+
+.kolam { flex: none; overflow: visible; }
+.kolam-line { fill: none; stroke: var(--line); stroke-linecap: round; stroke-linejoin: round; }
+.kolam-dots { fill: none; stroke: var(--accent); stroke-width: 4; stroke-linecap: round; }
+
+.hero { display: flex; flex-wrap: wrap; align-items: center; gap: 3rem 4rem; margin-bottom: 3.5rem; }
+.hero > div { flex: 1 1 26rem; }
+.hero figure { margin: 0 auto; text-align: center; max-width: 100%; }
+.list { list-style: none; margin: 0; padding: 0; }
+.row { display: flex; gap: 1.5rem; align-items: center; padding: 1.25rem 0; border-top: 1.5px dashed var(--rule); }
+.row .title { font-size: 1.45rem; line-height: 1.3; }
+.head { display: flex; flex-wrap: wrap; align-items: center; gap: 2rem; margin-bottom: 3rem; }
+.head > div { flex: 1 1 22rem; }
+
+footer { margin-top: 5rem; font-size: 1rem; }
+footer p { display: flex; flex-wrap: wrap; gap: 1.5rem; }
+
+.prose { position: relative; }
+.prose > * { max-width: 38rem; }
+.prose pre { padding: 1rem; overflow-x: auto; border-block: 1px solid var(--accent); font-size: 0.9rem; }
+:root[data-theme='dark'] .astro-code, :root[data-theme='dark'] .astro-code span { color: var(--shiki-dark) !important; background-color: var(--shiki-dark-bg) !important; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme='light']) .astro-code, :root:not([data-theme='light']) .astro-code span { color: var(--shiki-dark) !important; background-color: var(--shiki-dark-bg) !important; } }
+.prose .katex-display { overflow-x: auto; overflow-y: hidden; }
+.noteref { color: var(--accent); }
+.sidenote { display: block; margin: 0.5rem 0 0.75rem 1.25rem; font-size: 0.95rem; line-height: 1.5; color: var(--muted); }
+@media (min-width: 68rem) {
+  .sidenote { float: right; clear: right; width: 17rem; margin: 0 -21rem 1rem 0; }
+}
+.end { text-align: center; color: var(--accent); font-size: 1.75rem; }
+
+.button { display: inline-block; font: inherit; background: none; color: var(--fg); border: 3px double var(--accent); padding: 0.75rem 1.75rem; min-height: 48px; cursor: pointer; text-decoration: none; }
+form { display: flex; flex-direction: column; align-items: flex-start; gap: 1.25rem; max-width: 34rem; }
+label { display: block; width: 100%; font-size: 0.95rem; color: var(--muted); }
+input, textarea { display: block; width: 100%; font: inherit; font-size: 1.15rem; background: none; color: var(--fg); border: 0; border-bottom: 1px solid var(--fg); padding: 0.5rem 0; }
+.publication { display: flex; flex-wrap: wrap; gap: 1.5rem 2.5rem; padding: 1.5rem 0; border-top: 1.5px dashed var(--rule); }
+.sketch { flex: none; width: 20rem; max-width: 100%; height: auto; align-self: flex-start; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.sketch .frame { stroke: var(--red); stroke-width: 0.6; }
+.sketch .ink { stroke: var(--line); stroke-width: 1.4; }
+.sketch .mark { stroke: var(--accent); stroke-width: 1.6; }
+.sketch .thin { stroke-width: 0.9; }
+.sketch .dashed { stroke-dasharray: 4 5; }
+.sketch .stitched { stroke-dasharray: 6 4; }
+.sketch .faint { stroke: var(--muted); stroke-width: 1.2; opacity: 0.35; }
+.sketch .points { stroke: var(--line); stroke-width: 4; }
+.sketch .solid { stroke: var(--accent); stroke-width: 4.6; }
+.sketch .hollow { stroke: var(--accent); stroke-width: 4; }
+.sketch .bar { stroke-width: 4; }
+.sketch .sheet { fill: var(--bg); stroke: var(--line); stroke-width: 1.2; }
+.sketch .node { fill: var(--bg); stroke: var(--line); stroke-width: 1.4; }
+.sketch .dot { fill: var(--accent); }
+.sketch .clay { stroke: var(--line); stroke-width: 6.5; }
+.sketch .olivine { stroke: var(--line); stroke-width: 3.6; }
+.sketch .sulfate { stroke: var(--accent); stroke-width: 6.5; stroke-linecap: square; }
+.sketch .unknown { stroke: var(--accent); stroke-width: 6.5; opacity: 0.4; }
+.sketch text { fill: var(--muted); font: italic 12.5px var(--serif); }
+.sketch text.alert { fill: var(--accent); }
+/* Each plate is read in three steps. Readers who ask for less motion see all of it at once. */
+@media (prefers-reduced-motion: no-preference) {
+  .sketch .step { animation: step 9s ease-in-out infinite; }
+  .sketch .two { animation-name: step-two; }
+  .sketch .three { animation-name: step-three; }
+}
+@keyframes step { 0%, 92% { opacity: 1; } 96% { opacity: 0.15; } 100% { opacity: 1; } }
+@keyframes step-two { 0%, 16% { opacity: 0.15; } 28%, 92% { opacity: 1; } 100% { opacity: 0.15; } }
+@keyframes step-three { 0%, 40% { opacity: 0.15; } 52%, 92% { opacity: 1; } 100% { opacity: 0.15; } }
+.publication div { flex: 1 1 22rem; }
+.entry { padding: 1.5rem 0; border-top: 1.5px dashed var(--rule); }
+.entry > * { max-width: 46rem; }
+.entry ul { margin: 0.5rem 0 0; padding-left: 1.1rem; }
+.entry li::marker { color: var(--accent); }
+.todo { color: var(--accent); }
+.end { max-width: 38rem; }
+@media (max-width: 40rem) {
+  body { padding-top: 1.25rem; }
+  .nav { gap: 0.25rem 1.25rem; margin-bottom: 2rem; font-size: 1rem; }
+  .nav nav { order: 3; width: 100%; gap: 0.25rem 1.1rem; }
+}
+
+/* Supporting motifs. The kolam leads; these stay thin. */
+.kantha { display: block; margin: 1.5rem 0; overflow: hidden; }
+.kantha line { stroke: var(--line); stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 11 7; }
+.kantha line.red { stroke: var(--red); stroke-dashoffset: 9; }
+.rule { height: 24px; border: 0; margin: 3rem 0 0; background:
+  radial-gradient(circle at center, var(--red) 8px, var(--bg) 9px 18px, transparent 19px),
+  linear-gradient(var(--red), var(--red)) 0 8px / 100% 1px no-repeat,
+  linear-gradient(var(--red), var(--red)) 0 15px / 100% 1px no-repeat; }
+.rule + h2 { margin-top: 1.25rem; }
+.jali { display: block; margin-top: 3rem; }
+.jali path { fill: none; stroke: var(--muted); stroke-width: 1.2; }
+.topics { font-style: italic; color: var(--muted); font-size: 1.05rem; }
+.entry ul { list-style: none; padding-left: 0; }
+.entry li { position: relative; padding-left: 1.25rem; }
+.entry li::before { content: ''; position: absolute; left: 0.1rem; top: 0.7em; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+.progress { position: fixed; inset: 0 8px auto 8px; height: 14px; --read: 0; pointer-events: none; z-index: 1;
+  background: radial-gradient(circle, var(--muted) 1px, transparent 1.5px) 0 50% / 8px 14px repeat-x; }
+.progress::before { content: ''; position: absolute; left: 0; top: 6px; height: 2px; width: calc(var(--read) * 100%); background: var(--line); }
+.progress span { position: absolute; top: 2px; left: calc(var(--read) * 100% - 5px); width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+
+/* Jobs: who and when on one side, what on the other. */
+.job { display: grid; grid-template-columns: minmax(0, 14rem) minmax(0, 36rem); gap: 0.5rem 3rem; padding: 2rem 0; }
+.job h3 { font-size: 1.45rem; }
+.job .role { margin: 0; font-style: italic; font-size: 1.2rem; }
+.job li + li { margin-top: 0.35rem; }
+@media (max-width: 44rem) { .job { grid-template-columns: minmax(0, 1fr); } }
+/* A heading already separates what follows it. */
+h2 + .entry, h2 + .publication, h2 + .list > .row:first-child { border-top: 0; padding-top: 0.5rem; }
+
+/* Motion: the page's kolam draws itself once, and pages change with a short fade. */
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.25s; }
+@media (prefers-reduced-motion: no-preference) {
+  .head .kolam-line, .hero .kolam-line { stroke-dasharray: 1; animation: draw 2.4s cubic-bezier(0.45, 0, 0.25, 1) backwards; }
+}
+@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+
+/* From the design review. */
+h2 { color: var(--accent); }
+.nowrap { white-space: nowrap; }
+h1 + .list > .row:first-child { border-top: 0; }
+@media (max-width: 58rem) {
+  .publication .sketch { width: min(100%, 32rem); }
+  .publication div { flex-basis: 100%; }
+}
+@media (max-width: 22rem) {
+  .nav nav { column-gap: 0.75rem; font-size: 0.95rem; }
+}
+
+/* Essay pictures come in a light and a dark drawing. */
+.prose figure { margin: 2rem 0; }
+.prose figure a { display: block; text-decoration: none; }
+.prose figure img { display: block; width: 100%; height: auto; }
+.prose figure a.only-dark { display: none; }
+:root[data-theme='dark'] .prose figure a.only-dark { display: block; }
+:root[data-theme='dark'] .prose figure a.only-light { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .prose figure a.only-dark { display: block; }
+  :root:not([data-theme='light']) .prose figure a.only-light { display: none; }
+}
+.prose summary { cursor: pointer; min-height: 44px; }
+.prose details { overflow-x: auto; }
+.prose table { border-collapse: collapse; font-size: 0.95rem; }
+.prose th, .prose td { text-align: left; vertical-align: top; font-weight: 400; padding: 0.4rem 0.75rem 0.4rem 0; border-bottom: 1.5px dashed var(--rule); }
+.prose code { font-size: 0.85em; overflow-wrap: anywhere; }
+form .trap { position: absolute; left: -999rem; width: 1px; }
+.status:empty { display: none; }
+.status { margin: 0; border-left: 3px solid var(--line); padding-left: 0.75rem; }
+.status[data-state='failed'] { border-color: var(--accent); color: var(--accent); }

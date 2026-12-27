@@ -1,0 +1,10 @@
+---
+import Base from '../../layouts/Base.astro';
+import EssayList from '../../components/EssayList.astro';
+import { publishedEssays } from '../../lib/essays.mjs';
+const essays = await publishedEssays();
+---
+<Base title="Essays">
+  <h1>Essays</h1>
+  <EssayList essays={essays} />
+</Base>

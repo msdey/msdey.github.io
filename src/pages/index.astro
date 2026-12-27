@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import Kolam from '../components/Kolam.astro';
+import EssayList from '../components/EssayList.astro';
+import Kantha from '../components/Kantha.astro';
+import WriteToMe from '../components/WriteToMe.astro';
+import { publishedEssays } from '../lib/essays.mjs';
+const essays = await publishedEssays();
+const seed = essays[0]?.data.title ?? 'first light';
+---
+<Base>
+  <section class="hero">
+    <div>
+      <h1>How do we know a model is right?</h1>
+      <p class="muted">I am a machine learning engineer and applied scientist, and I care most about what happens after a model is built, which means testing it, explaining it and knowing when it should admit that it does not know. This site is where I think about those questions.</p>
+      <p class="topics">evaluation · explainability · open-set recognition</p>
+    </div>
+    <figure>
+      <Kolam seed={seed} shape="square" size={280} />
+      <figcaption class="meta">One unbroken line{essays[0] && ', drawn from the latest essay’s title'}</figcaption>
+    </figure>
+  </section>
+  <Kantha />
+  <h2>Essays</h2>
+  <EssayList essays={essays.slice(0, 6)} />
+  <hr class="rule" />
+  <WriteToMe />
+</Base>

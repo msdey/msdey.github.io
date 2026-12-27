@@ -1,0 +1,89 @@
+---
+import Kantha from '../components/Kantha.astro';
+import Base from '../layouts/Base.astro';
+import Kolam from '../components/Kolam.astro';
+
+const experience = [
+  { company: 'ExxonMobil', place: 'Bangalore', role: 'Advanced ML Engineer, generative AI', when: 'November 2024 to now',
+    points: ['Evaluation for language model, retrieval, text-to-SQL and agent systems, with their metrics and reference datasets.',
+      'Evaluation built into the release pipeline, so quality is checked before deployment.',
+      'Foundations for multi-agent applications, model governance and mentoring.'] },
+  { company: '56Secure', place: 'Bangalore', role: 'Senior Machine Learning Engineer', when: 'May to August 2024',
+    points: ['Object tracking and re-identification, with better matching against earlier sightings.',
+      'Performance metrics for both, and an in-house benchmark dataset.',
+      'The annotation process, a cleaner codebase and mentoring of junior engineers.'] },
+  { company: 'SigTuple', place: 'Bangalore', role: 'Data Scientist II', when: 'April 2022 to May 2024',
+    points: ['Medical image analysis on a point-of-care device, including malaria detection in blood smear images.',
+      'Faster inference on the device itself, designed around its limits.',
+      'Active and self-supervised learning, to ask less annotation of doctors.'] },
+  { company: 'Rakuten Mobile', place: 'Innoeye, Tokyo, remote', role: 'Software Engineer', when: 'November 2020 to April 2022',
+    line: 'Features for calls, voicemail and greetings in the Rakuten Link app, built with product and design teams across time zones.' },
+];
+const internships = [
+  { company: 'Indian Statistical Institute', place: 'Kolkata', role: 'Machine Learning Research Intern', when: 'May to August 2019',
+    line: 'Morphological neural networks that bring image processing operations into deep learning, applied to style transfer, pencil sketching and crowd size estimation.' },
+  { company: 'SustLabs', place: 'Mumbai', role: 'Data Science Intern', when: 'December 2018 to January 2019',
+    line: 'A model that picks out a single appliance from the combined smart meter load, with a survey of methods and data for home and industrial appliances.' },
+];
+---
+<Base title="Résumé">
+  <header class="head">
+    <Kolam seed="résumé" shape="octagon" size={170} line={2} />
+    <div>
+      <h1>Résumé</h1>
+      <p>Applied scientist and machine learning engineer with more than six years in research, computer vision, production systems and generative AI. Papers and reviewing are on the <a href="/research/">research page</a>.</p>
+      <p><a href="/#write">Write to me</a></p>
+    </div>
+  </header>
+
+  <Kantha />
+  <h2>Professional experience</h2>
+  {experience.map((job) => (
+    <section class="entry job">
+      <div class="where">
+        <h3>{job.company}</h3>
+        <p class="meta">{job.place}</p>
+        <p class="meta">{job.when}</p>
+      </div>
+      <div>
+        <p class="role">{job.role}</p>
+        {job.points ? <ul>{job.points.map((point) => <li>{point}</li>)}</ul> : <p>{job.line}</p>}
+      </div>
+    </section>
+  ))}
+
+  <h2>Internships</h2>
+  {internships.map((job) => (
+    <section class="entry job">
+      <div class="where">
+        <h3>{job.company}</h3>
+        <p class="meta">{job.place}</p>
+        <p class="meta">{job.when}</p>
+      </div>
+      <div>
+        <p class="role">{job.role}</p>
+        {job.points ? <ul>{job.points.map((point) => <li>{point}</li>)}</ul> : <p>{job.line}</p>}
+      </div>
+    </section>
+  ))}
+
+  <hr class="rule" />
+  <h2>Education</h2>
+  <section class="entry">
+    <p>M.Tech. in Geoinformatics, IIT Bombay, 2020.</p>
+    <p>M.Sc. in Physics, Presidency University, Kolkata, 2017.</p>
+  </section>
+
+  <h2>Honours</h2>
+  <section class="entry">
+    <p>CSIR-UGC NET Junior Research Fellowship in Physics, all-India rank 142, 2017. Selected for the physics PhD programme at TIFR, 2018.</p>
+  </section>
+
+  <hr class="rule" />
+  <h2>What I work with</h2>
+  <section class="entry">
+    <p>Evaluation of language models and agents, retrieval systems, synthetic data and AI safety.</p>
+    <p>Deep, active and self-supervised learning, explainable AI, segmentation, detection, tracking, hyperspectral and satellite imagery, open-set recognition.</p>
+    <p>Python, SQL, PyTorch, Hugging Face, FastAPI, Databricks, MLflow, Docker, Azure, OpenShift and GCP.</p>
+  </section>
+</Base>

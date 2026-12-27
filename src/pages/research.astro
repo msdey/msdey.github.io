@@ -1,0 +1,61 @@
+---
+import Kantha from '../components/Kantha.astro';
+import Base from '../layouts/Base.astro';
+import Kolam from '../components/Kolam.astro';
+import PaperSketch from '../components/PaperSketch.astro';
+
+const doi = (id) => `https://doi.org/${id}`;
+const crism = 'Dhoundiyal, S., Dey, M. S., Singh, S., Arun, P. V., Thangjam, G. and Porwal, A.';
+const publications = [
+  { title: 'Towards Automatically Mapping Mineral Forming Processes From CRISM Hyperspectral Data: Automatic Open-Set Mineral Identification',
+    authors: 'Dhoundiyal, S., Aranha, M., Dey, M. S., Singh, S., Paul, D., Thangjam, G. et al.', venue: 'IEEE IGARSS', year: 2025, paper: doi('10.1109/igarss55030.2025.11242619'), sketch: 'map',
+    idea: 'A random forest with an extreme value test, joined with geology to map how minerals on Mars formed.' },
+  { title: 'Explainable Machine Learning for Mapping Minerals From CRISM Hyperspectral Data',
+    authors: crism, venue: 'Journal of Geophysical Research: Machine Learning and Computation', year: 2025, paper: doi('10.1029/2024jh000391'), sketch: 'explain',
+    idea: 'Checking that the model relies on the dips in a spectrum that physics says matter.' },
+  { title: 'Open-set Mineral Identification From CRISM Hyperspectral Data',
+    authors: crism, venue: 'Planetary and Space Science', year: 2025, paper: doi('10.1016/j.pss.2025.106218'), sketch: 'ensemble',
+    idea: 'Many simple models, each seeing some of the bands, and a test for samples unlike anything known.' },
+  { title: 'Open-set Identification of Minerals From CRISM Hyperspectral Data',
+    authors: crism, venue: 'IEEE IGARSS', year: 2024, paper: doi('10.1109/igarss53475.2024.10642309'), sketch: 'openset',
+    idea: 'A random forest names the mineral, and an extreme value test says when it is none of the known ones.' },
+  { title: 'Dual-Path Morph-UNet for Road and Building Segmentation From Satellite Images',
+    authors: 'Dey, M. S., Chaudhuri, U., Banerjee, B. and Bhattacharya, A.', venue: 'IEEE Geoscience and Remote Sensing Letters', year: 2021,
+    paper: 'https://ieeexplore.ieee.org/abstract/document/9526886', code: 'https://github.com/msdey/Dual-Path-Morph-UNet', sketch: 'roads',
+    idea: 'Finding roads and buildings in satellite pictures, with learned shape operations in place of convolutions.' },
+  { title: 'Image Restoration by Learning Morphological Opening-Closing Network',
+    authors: 'Mondal, R., Dey, M. S. and Chanda, B.', venue: 'Mathematical Morphology: Theory and Applications', year: 2020,
+    paper: 'https://www.degruyter.com/document/doi/10.1515/mathm-2020-0103/html', code: 'https://github.com/msdey/Mophological-Opening-Closing-Net', sketch: 'rain',
+    idea: 'Removing rain and haze with a small learned stencil that grows and shrinks bright regions.' },
+];
+---
+<Base title="Research">
+  <header class="head">
+    <Kolam seed="research" shape="diamond" size={170} line={2} />
+    <div>
+      <h1>Research</h1>
+      <p>Papers on machine learning for remote sensing and images, along with the journals I review for. The drawings are simplified sketches of each method, not results.</p>
+    </div>
+  </header>
+
+  <Kantha />
+  <h2>Papers</h2>
+  {publications.map((p) => (
+    <section class="publication">
+      <PaperSketch name={p.sketch} label={p.idea} />
+      <div>
+        <h3>{p.title}</h3>
+        <p class="meta">{p.authors}</p>
+        <p class="meta">{p.venue}, {p.year}</p>
+        <p class="idea">{p.idea}</p>
+        <p><a href={p.paper}>Paper</a>{p.code && <Fragment> &nbsp; <a href={p.code}>Code</a></Fragment>}</p>
+      </div>
+    </section>
+  ))}
+
+  <hr class="rule" />
+  <h2>Reviewing</h2>
+  <section class="entry">
+    <p>Reviewer for Earth Science Informatics (since 2023) and Water Resources Research (since 2025).</p>
+  </section>
+</Base>

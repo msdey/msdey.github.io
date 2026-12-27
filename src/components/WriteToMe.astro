@@ -1,0 +1,44 @@
+---
+import { SITE } from '../site.mjs';
+---
+<h2 id="write">Write to me</h2>
+<p class="muted">Disagreements, questions and things to read are all welcome.</p>
+<form id="write-form" method="POST" action={SITE.formspree}>
+  <input type="hidden" name="_subject" value="A note from your personal website" />
+  <!-- Left empty by people; filled in by many bots, which Formspree then drops. -->
+  <input type="text" name="_gotcha" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true" />
+  <label>Your email<input type="email" name="_replyto" autocomplete="email" required /></label>
+  <label>Your message<textarea name="message" rows="5" required></textarea></label>
+  <button class="button" type="submit">Send</button>
+  <p class="status" role="status"></p>
+</form>
+
+<script>
+  // Without JavaScript the form still posts normally and Formspree shows its own page.
+  const form = document.getElementById('write-form') as HTMLFormElement;
+  const button = form.querySelector('button')!;
+  const status = form.querySelector<HTMLElement>('.status')!;
+  const show = (state: string, text: string) => { status.dataset.state = state; status.textContent = text; };
+
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    button.disabled = true;
+    show('sending', 'Sending…');
+    try {
+      const reply = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+      if (reply.ok) {
+        form.reset();
+        show('sent', 'Sent. Thank you, I will reply to the address you gave.');
+      } else if (reply.status === 403) {
+        // Formspree may want to check a CAPTCHA, which it can only do on its own page.
+        form.submit();
+      } else {
+        show('failed', 'That did not send. Your message is still here, so please try again, or reach me on LinkedIn.');
+      }
+    } catch {
+      show('failed', 'That did not send. Your message is still here, so please try again, or reach me on LinkedIn.');
+    } finally {
+      button.disabled = false;
+    }
+  });
+</script>
