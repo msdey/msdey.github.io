@@ -172,7 +172,7 @@ h1 + .list > .row:first-child { border-top: 0; }
 }
 
 /* Essay pictures come in a light and a dark drawing. */
-.prose figure { margin: 2rem 0; }
+.prose figure { margin: 2rem auto; }
 .prose figure a { display: block; text-decoration: none; }
 .prose figure img { display: block; width: 100%; height: auto; }
 .prose figure a.only-dark { display: none; }
